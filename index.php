@@ -59,16 +59,13 @@
       }
     }
     .tool-card {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.3));
-      backdrop-filter: blur(8px);
-      border-radius: 1.2rem;
-      padding: 2rem;
-      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 0 0.5px rgba(255,255,255,0.5), 
+              0 4px 20px rgba(0,0,0,0.15);
+      border-radius: 16px;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
-      position: relative;
-      overflow: hidden;
-      max-width: 95vw;
-      border: 1px solid rgba(255, 255, 255, 0.2);
     }
     .tool-card::before {
       content: '';
@@ -86,8 +83,9 @@
       opacity: 1;
     }
     .tool-card:hover {
-      transform: scale(1.05) rotate(1deg);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      transform: translateY(-6px);
+      box-shadow: inset 0 0 0.5px rgba(255,255,255,0.6), 
+              0 8px 30px rgba(0,0,0,0.2);
     }
     .tool-card-content {
       position: relative;
@@ -269,8 +267,18 @@
     }
     .section-container {
       opacity: 0;
+      position: relative;
       transform: translateY(50px);
       transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .section-container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10%;
+      width: 80%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
     }
     .section-container.visible {
       opacity: 1;
@@ -370,6 +378,19 @@
       position: relative;
       z-index: 1;
     }
+    .glow-h1 {
+      background: linear-gradient(90deg, #3b82f6, #10b981, #f59e0b);
+      background-size: 300% 300%;
+      animation: gradientFlowh1 6s ease infinite;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    @keyframes gradientFlowh1 {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
   </style>
 </head>
 <body>
@@ -380,6 +401,7 @@
     <img src="https://i.ibb.co/yBNCxwvM/enhanced.png" alt="Smart Multifunctional Web Logo" class="logo">
     <div class="flex items-center justify-center mt-4 sm:mt-6">
       <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold glow stylish-text mr-4">Smart Multifunctional Web</h1>
+      <h1 class="glow">Smart Multifunctional Web v2</h1>
       <span class="inline-block w-10 h-10">
         <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="12" cy="12" r="10" fill="#28a745" stroke="#ffffff" stroke-width="2"/>
@@ -952,6 +974,20 @@
     function useTool(toolName) {
       alert(`${toolName} is coming soon! Check t.me/TheSmartDev for updates.`);
     }
+
+    // Fade + Slide Animation for Sections
+    gsap.utils.toArray('.section-container').forEach((section, i) => {
+      gsap.from(section, {
+        scrollTrigger: {
+          trigger: section,
+          start: "top 85%",
+        },
+        opacity: 0,
+        y: 50,
+        duration: 0.8,
+        delay: i * 0.1
+      });
+    });
   </script>
 </body>
 </html>
